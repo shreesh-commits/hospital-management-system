@@ -175,3 +175,19 @@ The objective of this project is to develop a simple and efficient web-based sys
 Department of Computer Science and Engineering
 
 Alva's Institute of Engineering and Technology
+## Application Screenshots
+
+### 1. Hospital Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Patient Registration
+![Patient Registration](screenshots/patient-registration.png)
+
+### 3. Patient Records
+![Patient Records](screenshots/patient-records.png)
+
+### 4. Patient Reports
+![Patient Reports](screenshots/patient-reports.png)
+
+### 5. Database and Doctor-wise Patient Count
+![Database and Doctor Count](screenshots/database-and-doctor-count.png)
