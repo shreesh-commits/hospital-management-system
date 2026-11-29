@@ -1,0 +1,74 @@
+/* General Styling */
+body {
+    background-color: #f4f7fb;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* Navigation Bar */
+.navbar {
+    padding: 15px 0;
+}
+
+/* Dashboard Heading */
+h2 {
+    font-weight: 600;
+    color: #263445;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 8px;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+/* Dashboard Statistics */
+.card-body h2 {
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+/* Form Controls */
+.form-control,
+.form-select {
+    border-radius: 5px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 5px;
+}
+
+/* Patient Table */
+.table {
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.table th {
+    font-size: 14px;
+}
+
+.table td {
+    font-size: 14px;
+}
+
+/* Report Section */
+#reportResults {
+    overflow-x: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 22px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+}
