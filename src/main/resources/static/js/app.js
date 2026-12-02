@@ -10,11 +10,17 @@ document.addEventListener("DOMContentLoaded", () => {
 // Display messages
 function showMessage(message, type = "success") {
     const alertBox = document.createElement("div");
+
     alertBox.className = `alert alert-${type} alert-dismissible fade show`;
-    alertBox.innerHTML = `
-        ${message}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    `;
+
+    alertBox.textContent = message;
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "btn-close";
+    closeButton.setAttribute("data-bs-dismiss", "alert");
+
+    alertBox.appendChild(closeButton);
 
     const container = document.querySelector(".container");
     container.prepend(alertBox);
@@ -50,7 +56,9 @@ function displayPatients(patients) {
     if (patients.length === 0) {
         tableBody.innerHTML = `
             <tr>
-                <td colspan="8" class="text-center">No patient records found</td>
+                <td colspan="8" class="text-center">
+                    No patient records found
+                </td>
             </tr>
         `;
         return;
@@ -85,7 +93,9 @@ function displayPatients(patients) {
         const deleteButton = document.createElement("button");
         deleteButton.className = "btn btn-danger btn-sm";
         deleteButton.textContent = "Delete";
-        deleteButton.addEventListener("click", () => deletePatient(patient.patientId));
+        deleteButton.addEventListener("click", () =>
+            deletePatient(patient.patientId)
+        );
 
         actionCell.append(editButton, deleteButton);
         row.appendChild(actionCell);
@@ -106,7 +116,9 @@ function updateDashboard(patients) {
 }
 
 // Add or update patient
-document.getElementById("patientForm").addEventListener("submit", async function(event) {
+const patientForm = document.getElementById("patientForm");
+
+patientForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const patient = {
@@ -163,6 +175,11 @@ document.getElementById("patientForm").addEventListener("submit", async function
     }
 });
 
+// Reset edit mode whenever the form is cleared
+patientForm.addEventListener("reset", () => {
+    resetEditMode();
+});
+
 // Edit patient
 function editPatient(patient) {
     editingPatientId = patient.patientId;
@@ -182,6 +199,7 @@ function editPatient(patient) {
 // Reset edit mode
 function resetEditMode() {
     editingPatientId = null;
+
     document.getElementById("submitBtn").textContent = "Add Patient";
 }
 
@@ -230,7 +248,9 @@ function getAilmentReport() {
         return;
     }
 
-    loadReport(`${API_URL}/reports/ailment?ailment=${encodeURIComponent(ailment)}`);
+    loadReport(
+        `${API_URL}/reports/ailment?ailment=${encodeURIComponent(ailment)}`
+    );
 }
 
 // Doctor report
@@ -242,7 +262,9 @@ function getDoctorReport() {
         return;
     }
 
-    loadReport(`${API_URL}/reports/doctor?doctor=${encodeURIComponent(doctor)}`);
+    loadReport(
+        `${API_URL}/reports/doctor?doctor=${encodeURIComponent(doctor)}`
+    );
 }
 
 // Load report results
@@ -258,7 +280,8 @@ async function loadReport(url) {
         const patients = await response.json();
 
         displayPatients(patients);
-        updateDashboard(patients);
+
+        // Dashboard statistics remain unchanged during report searches
 
         document.getElementById("reportResults").textContent =
             `Report generated successfully. ${patients.length} patient(s) found.`;

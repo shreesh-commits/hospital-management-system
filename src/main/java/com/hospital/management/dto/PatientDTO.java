@@ -9,6 +9,10 @@ public class PatientDTO {
 
     @NotBlank(message = "Patient name is required")
     @Size(max = 100, message = "Patient name cannot exceed 100 characters")
+    @Pattern(
+            regexp = "^[\\p{L}]+(?:[ '\\-][\\p{L}]+)*$",
+            message = "Patient name must contain only letters, spaces, hyphens or apostrophes"
+    )
     private String patientName;
 
     @NotNull(message = "Age is required")
@@ -30,6 +34,10 @@ public class PatientDTO {
 
     @NotBlank(message = "Assigned doctor is required")
     @Size(max = 100, message = "Doctor name cannot exceed 100 characters")
+    @Pattern(
+            regexp = "^(?i)(?:Dr\\.?\\s+)?[\\p{L}]+(?:[ .'-][\\p{L}]+)*$",
+            message = "Doctor name must contain only letters, spaces, hyphens or apostrophes"
+    )
     private String assignedDoctor;
 
     public PatientDTO() {

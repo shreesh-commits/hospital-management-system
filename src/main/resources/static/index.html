@@ -77,7 +77,11 @@
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Patient Name</label>
                         <input type="text" class="form-control"
-                               id="patientName" maxlength="100" required>
+                               id="patientName"
+                               maxlength="100"
+                               pattern="[A-Za-z]+([ '-][A-Za-z]+)*"
+                               title="Enter a valid name using letters, spaces, hyphens or apostrophes."
+                               required>
                     </div>
 
                     <div class="col-md-2 mb-3">
@@ -111,7 +115,11 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Assigned Doctor</label>
                         <input type="text" class="form-control"
-                               id="assignedDoctor" maxlength="100" required>
+                               id="assignedDoctor"
+                               maxlength="100"
+                               pattern="(Dr\.?[ ]+)?[A-Za-z]+([ .'-][A-Za-z]+)*"
+                               title="Enter a valid doctor name using letters, spaces, hyphens or apostrophes."
+                               required>
                     </div>
 
                 </div>
