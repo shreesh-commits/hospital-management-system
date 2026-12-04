@@ -191,3 +191,7 @@ Alva's Institute of Engineering and Technology
 
 ### 5. Database and Doctor-wise Patient Count
 ![Database and Doctor Count](screenshots/database-and-doctor-count.png)
+
+## Live Demo
+
+**Deployed Application:** [Click here to view Hospital Management System](https://hospital-management-system-production-46cf257c.up.railway.app/)
